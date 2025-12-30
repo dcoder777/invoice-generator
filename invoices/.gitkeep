@@ -1,0 +1,5 @@
+# This directory stores generated invoice PDFs
+
+This directory is automatically populated when invoices are generated and sent.
+
+Each PDF is named using the invoice number (e.g., INV-1234567890-456.pdf).

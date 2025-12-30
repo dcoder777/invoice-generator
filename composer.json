@@ -1,0 +1,14 @@
+{
+    "name": "invoice-generator",
+    "description": "Simple invoice generation web application",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "phpmailer/phpmailer": "^6.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "InvoiceGenerator\\": "src/"
+        }
+    }
+}

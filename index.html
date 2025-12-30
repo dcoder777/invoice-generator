@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Invoice Generator</h1>
+        
+        <!-- Invoice Form -->
+        <div class="form-section">
+            <h2>Invoice Details</h2>
+            <form id="invoiceForm">
+                <!-- Client Information -->
+                <div class="form-group">
+                    <label for="clientName">Client Name <span class="required">*</span></label>
+                    <input type="text" id="clientName" name="clientName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientEmail">Client Email <span class="required">*</span></label>
+                    <input type="email" id="clientEmail" name="clientEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientAddress">Client Address</label>
+                    <textarea id="clientAddress" name="clientAddress" rows="3"></textarea>
+                </div>
+                
+                <!-- Invoice Information -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceNumber">Invoice Number <span class="required">*</span></label>
+                        <input type="text" id="invoiceNumber" name="invoiceNumber" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date <span class="required">*</span></label>
+                        <input type="date" id="invoiceDate" name="invoiceDate" required>
+                    </div>
+                </div>
+                
+                <!-- Tax Configuration -->
+                <div class="form-group">
+                    <label for="taxRate">Tax Rate (%)</label>
+                    <input type="number" id="taxRate" name="taxRate" step="0.01" min="0" value="0">
+                </div>
+                
+                <!-- Items Table -->
+                <h3>Invoice Items</h3>
+                <div class="table-responsive">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Rate</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <!-- Dynamic rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <button type="button" id="addItemBtn" class="btn btn-secondary">Add Item</button>
+                
+                <!-- Totals -->
+                <div class="totals-section">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotalAmount">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (<span id="taxPercentDisplay">0</span>%):</span>
+                        <span id="taxAmount">$0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Grand Total:</span>
+                        <span id="grandTotalAmount">$0.00</span>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button type="button" id="previewBtn" class="btn btn-primary">Preview Invoice</button>
+                    <button type="button" id="generateBtn" class="btn btn-success">Generate & Send Invoice</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Invoice Preview -->
+        <div class="preview-section" id="previewSection" style="display: none;">
+            <h2>Invoice Preview</h2>
+            <div id="invoicePreview" class="invoice-document">
+                <!-- Invoice content will be generated here -->
+            </div>
+            <button type="button" id="closePreviewBtn" class="btn btn-secondary">Close Preview</button>
+        </div>
+        
+        <!-- Status Messages -->
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+    </div>
+    
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
